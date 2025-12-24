@@ -1,0 +1,22 @@
+<!-- Views/Cart/OrderConfirmation.cshtml -->
+@{
+    ViewData["Title"] = "Order Confirmation";
+}
+
+<div class="text-center">
+    <h1 class="text-success">🎉 Order Placed Successfully!</h1>
+    
+    @if (TempData["OrderSuccess"] != null)
+    {
+        <div class="alert alert-success mt-3">
+            <h4>@TempData["OrderSuccess"]</h4>
+        </div>
+    }
+    
+    <p class="mt-4">Thank you for your purchase. This was a demo transaction.</p>
+    
+    <div class="mt-4">
+        <a asp-controller="Products" asp-action="Index" class="btn btn-primary">Continue Shopping</a>
+        <a asp-controller="Home" asp-action="Index" class="btn btn-secondary">Go to Home</a>
+    </div>
+</div>

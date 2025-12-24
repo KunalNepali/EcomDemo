@@ -1,0 +1,36 @@
+<!-- Views/Cart/Checkout.cshtml -->
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<h1>Checkout</h1>
+
+<div class="row">
+    <div class="col-md-6">
+        <h3>Order Summary</h3>
+        <p>Total Amount: <strong>$@ViewBag.CartTotal</strong></p>
+        
+        <form asp-action="ProcessPayment" method="post">
+            <h3>Demo Payment</h3>
+            <p>This is a demo payment. No real transaction will occur.</p>
+            
+            <div class="mb-3">
+                <label for="cardNumber" class="form-label">Card Number</label>
+                <input type="text" class="form-control" id="cardNumber" value="4242 4242 4242 4242" readonly>
+            </div>
+            
+            <div class="mb-3">
+                <label for="expiry" class="form-label">Expiry Date</label>
+                <input type="text" class="form-control" id="expiry" value="12/28" readonly>
+            </div>
+            
+            <div class="mb-3">
+                <label for="cvv" class="form-label">CVV</label>
+                <input type="text" class="form-control" id="cvv" value="123" readonly>
+            </div>
+            
+            <button type="submit" class="btn btn-success btn-lg">Complete Purchase</button>
+            <a asp-action="Index" class="btn btn-secondary">Back to Cart</a>
+        </form>
+    </div>
+</div>

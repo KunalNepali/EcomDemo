@@ -1,0 +1,45 @@
+<!-- Views/Admin/Users.cshtml -->
+@model List<object>
+@{
+    ViewData["Title"] = "Manage Users";
+    Layout = "_AdminLayout";
+}
+
+<h4>User Management</h4>
+
+<table class="table table-striped">
+    <thead>
+        <tr>
+            <th>Email</th>
+            <th>Full Name</th>
+            <th>Registration Date</th>
+            <th>Roles</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            var user = item.GetType().GetProperty("User").GetValue(item, null) as EcommerceDemo.Models.ApplicationUser;
+            var roles = item.GetType().GetProperty("Roles").GetValue(item, null) as IList<string>;
+            
+            <tr>
+                <td>@user.Email</td>
+                <td>@user.FullName</td>
+                <td>@user.RegistrationDate.ToString("yyyy-MM-dd")</td>
+                <td>
+                    @foreach (var role in roles)
+                    {
+                        <span class="badge bg-info">@role</span>
+                    }
+                </td>
+                <td>
+                    @if (!roles.Contains("Admin"))
+                    {
+                        <a href="#" class="btn btn-sm btn-warning">Make Admin</a>
+                    }
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
